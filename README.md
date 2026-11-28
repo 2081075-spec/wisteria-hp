@@ -35,7 +35,7 @@
 
 - CSS / JS を変更したら、全HTMLの `styles.css?v=` と `main.js?v=` の日付を上げる（キャッシュ対策）。現在 styles.css・main.js とも `v=20261028a`。
 - KHARIS のポスター画像は `assets/kharis-*.webp`（本命）＋ `kharis-*.jpg`（フォールバック）を `<picture>` で出し分け。元の PNG（1枚3MB前後）は削除済み。
-- 食品添加物ページの OGP 画像は `assets/og-ingredients.png`、大理石ページは `assets/og-marble.png`（いずれも1200×630）。他ページは `assets/og-image.png`。
+- 食品添加物ページの OGP 画像は `assets/og-ingredients.png`、大理石ページは `assets/og-marble.jpg`（いずれも1200×630）。他ページは `assets/og-image.png`。
 - 大理石ページの画像は `assets/marble/`（exclusive＝限定石9種、slabs＝スラブ43種、scene＝製造元のイメージ画像、thumbs＝トップ用正方形サムネ）。各 WebP＋JPEG を `<picture>` で出し分け。元データは `AIno/HP　大理石/`（製造元のカタログPDF3冊と画像43枚）。製造元の社名は公開サイトには書かない方針（お問い合わせ後に案内）。
 - お問い合わせフォームは `contact/?kind=marble` のように `kind` クエリで種別を事前選択できる（main.js）。
 - 取扱品目一覧の「法規上の区分」は `wisteria-food-import/reports/2026-10-06_輸入可否_一次資料照合.md` の照合結果に基づく。品目を増減するときは両言語のページと `sitemap.xml` の lastmod を更新する。
