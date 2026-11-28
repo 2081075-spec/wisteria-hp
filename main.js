@@ -388,9 +388,10 @@
         window.scrollTo({ top: done ? done.getBoundingClientRect().top + window.scrollY - 120 : 0, behavior: 'smooth' });
       }
       function fail() {
-        if (btn) { btn.disabled = false; btn.textContent = '相談内容を送る'; }
+        if (btn) { btn.disabled = false; btn.textContent = T.send; }
         var subject = encodeURIComponent(payload._subject);
-        var bodyText = encodeURIComponent('会社名・団体名：' + payload['会社名・団体名'] + '\nお名前：' + payload['お名前'] + '\nメール：' + email + '\n電話：' + payload['電話番号'] + '\n\n' + payload['ご相談の内容']);
+        var L = T.labels, sep = EN ? ': ' : '：';
+        var bodyText = encodeURIComponent(L[1] + sep + payload[L[1]] + '\n' + L[2] + sep + payload[L[2]] + '\n' + L[3] + sep + email + '\n' + L[4] + sep + payload[L[4]] + '\n\n' + payload[L[5]]);
         if (alert) {
           alert.style.display = 'block';
           if (alertMsg) alertMsg.innerHTML = T.failed.replace('%s', subject).replace('%b', bodyText);
