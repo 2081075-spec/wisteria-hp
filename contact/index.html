@@ -30,6 +30,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Noto+Sans+JP:wght@300;400&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css?v=20261129a">
+<style>
+/* 2026-12-05: privacy-policy checkbox (required) */
+.field.agree label{display:flex;align-items:flex-start;gap:10px}
+.field.agree input{appearance:auto;-webkit-appearance:checkbox;width:18px;height:18px;min-height:0;flex:0 0 18px;margin:3px 0 0;padding:0;accent-color:var(--violet)}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"株式会社Wisteria","legalName":"株式会社Wisteria","description":"食品添加物・食品原料・飼料用添加物の輸入販売、大理石・天然石の輸入販売、金属回収、和牛・中古車の輸出、産業用ドローン点検を手がける東京の企業。","alternateName":"Wisteria Co., Ltd.","url":"https://www.wisteria-group.jp/","logo":"https://www.wisteria-group.jp/assets/wisteria-mark-tight.png","image":"https://www.wisteria-group.jp/assets/og-image.png","email":"info@wisteria.email","telephone":"+81-50-1792-4012","foundingDate":"2025-05-02","founder":{"@type":"Person","name":"藤木 海舟"},"address":{"@type":"PostalAddress","postalCode":"155-0032","addressRegion":"東京都","addressLocality":"世田谷区","streetAddress":"代沢2-48-32-105","addressCountry":"JP"},"contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"info@wisteria.email","telephone":"+81-50-1792-4012","availableLanguage":["ja","en"]},"sameAs":["https://soramiru.co.jp/"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://www.wisteria-group.jp/"},{"@type":"ListItem","position":2,"name":"お問い合わせ","item":"https://www.wisteria-group.jp/contact/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"お問い合わせ｜株式会社Wisteria","url":"https://www.wisteria-group.jp/contact/"}</script>
 </head>
@@ -126,7 +131,11 @@
           <textarea id="body" name="body" rows="7" required aria-describedby="body-error"></textarea>
           <p class="err" id="body-error" style="display:none"></p>
         </div>
-        <p class="privacy">ご記入いただいた内容は、ご相談への回答のためにのみ使用します。</p>
+        <div class="field agree">
+          <label for="privacy"><input id="privacy" name="privacy" type="checkbox" value="同意する" required aria-describedby="privacy-error"><span><a href="../privacy/" style="text-decoration:underline">プライバシーポリシー</a>に同意します（必須）</span></label>
+          <p class="err" id="privacy-error" style="display:none"></p>
+        </div>
+        <p class="privacy">ご記入いただいた内容は、ご相談への回答のためにのみ使用します。お問い合わせの内容は、FormSubmit（運営：Devro LABS。海外の事業者）を通して当社に届きます。</p>
         <button class="submit" type="submit">相談内容を送る</button>
       </form>
     </div>
@@ -146,11 +155,12 @@
       <a href="../business/marble/">大理石・天然石</a>
       <a href="../company/">会社概要</a>
       <a href="../contact/">お問い合わせ</a>
+      <a href="../privacy/">プライバシーポリシー</a>
       <a class="ext" href="https://soramiru.co.jp/" target="_blank" rel="noopener">SORAMIRU（ドローン点検）↗</a>
     </nav>
   </div>
   <p class="cr">© 2026 WISTERIA CO., LTD.</p>
 </footer>
-<script src="../main.js?v=20261129a"></script>
+<script src="../main.js?v=20261205a"></script>
 </body>
 </html>

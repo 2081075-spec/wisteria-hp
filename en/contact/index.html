@@ -30,6 +30,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Noto+Sans+JP:wght@300;400&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../styles.css?v=20261129a">
+<style>
+/* 2026-12-05: privacy-policy checkbox (required) */
+.field.agree label{display:flex;align-items:flex-start;gap:10px}
+.field.agree input{appearance:auto;-webkit-appearance:checkbox;width:18px;height:18px;min-height:0;flex:0 0 18px;margin:3px 0 0;padding:0;accent-color:var(--violet)}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Wisteria Co., Ltd.","legalName":"株式会社Wisteria","description":"Tokyo company importing food additives, food ingredients and feed additives, and marble and natural stone, for trading companies, manufacturers and the construction industry in Japan; also metal recovery, wagyu and vehicle export, and industrial drone inspection.","alternateName":"株式会社Wisteria","url":"https://www.wisteria-group.jp/","logo":"https://www.wisteria-group.jp/assets/wisteria-mark-tight.png","image":"https://www.wisteria-group.jp/assets/og-image.png","email":"info@wisteria.email","telephone":"+81-50-1792-4012","foundingDate":"2025-05-02","founder":{"@type":"Person","name":"Kaishu Fujiki"},"address":{"@type":"PostalAddress","postalCode":"155-0032","addressRegion":"Tokyo","addressLocality":"Setagaya-ku","streetAddress":"2-48-32-105 Daizawa","addressCountry":"JP"},"contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"info@wisteria.email","telephone":"+81-50-1792-4012","availableLanguage":["ja","en"]},"sameAs":["https://soramiru.co.jp/"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.wisteria-group.jp/en/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://www.wisteria-group.jp/en/contact/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Contact | Wisteria Co., Ltd.","url":"https://www.wisteria-group.jp/en/contact/"}</script>
 </head>
@@ -104,7 +109,7 @@
           </select>
         </div>
         <div class="field">
-          <label for="company">Company / organization</label>
+          <label for="company">Company / organisation</label>
           <input id="company" name="company" type="text" autocomplete="organization">
         </div>
         <div class="field">
@@ -126,7 +131,11 @@
           <textarea id="body" name="body" rows="7" required aria-describedby="body-error"></textarea>
           <p class="err" id="body-error" style="display:none"></p>
         </div>
-        <p class="privacy">The information you provide is used only to respond to your inquiry.</p>
+        <div class="field agree">
+          <label for="privacy"><input id="privacy" name="privacy" type="checkbox" value="Agreed" required aria-describedby="privacy-error"><span>I agree to the <a href="../../en/privacy/" style="text-decoration:underline">Privacy Policy</a> (required)</span></label>
+          <p class="err" id="privacy-error" style="display:none"></p>
+        </div>
+        <p class="privacy">The information you provide is used only to respond to your inquiry. Your message reaches us via FormSubmit (operated by Devro LABS, a provider outside Japan).</p>
         <button class="submit" type="submit">Send an inquiry</button>
       </form>
     </div>
@@ -151,6 +160,6 @@
   </div>
   <p class="cr">© 2026 WISTERIA CO., LTD.</p>
 </footer>
-<script src="../../main.js?v=20261129a"></script>
+<script src="../../main.js?v=20261205a"></script>
 </body>
 </html>

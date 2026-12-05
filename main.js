@@ -306,21 +306,23 @@
       email: 'Please enter your email address.',
       emailFmt: 'Please check the email address format, e.g. info@example.com',
       body: 'Please enter your message. Tell us which business line it concerns and what you would like to know.',
+      privacy: 'Please tick the box to agree to the Privacy Policy.',
       missing: 'Some required fields are empty. Please check the fields marked in red below.',
       sending: 'Sending…', send: 'Send an inquiry',
       subject: '[Wisteria HP] Inquiry: ',
       failed: 'The message could not be sent. Please <a href="mailto:info@wisteria.email?subject=%s&body=%b">email info@wisteria.email directly</a> or try again later.',
-      labels: ['Subject', 'Company / organization', 'Name', 'Email', 'Phone', 'Message']
+      labels: ['Subject', 'Company / organisation', 'Name', 'Email', 'Phone', 'Message', 'Privacy Policy']
     } : {
       name: 'お名前を入力してください。',
       email: 'メールアドレスを入力してください。',
       emailFmt: 'メールアドレスの形式をご確認ください。例：info@example.com',
       body: 'ご相談の内容を入力してください。どの事業について、何をお知りになりたいかをお書きください。',
+      privacy: 'プライバシーポリシーへの同意にチェックを入れてください。',
       missing: '入力されていない項目があります。下の赤い表示のある欄をご確認ください。',
       sending: '送信しています…', send: '相談内容を送る',
       subject: '【Wisteria HP】お問い合わせ：',
       failed: '送信できませんでした。お手数ですが、<a href="mailto:info@wisteria.email?subject=%s&body=%b">info@wisteria.email へ直接メールを送る</a>か、しばらく経ってからもう一度お試しください。',
-      labels: ['種別', '会社名・団体名', 'お名前', 'メールアドレス', '電話番号', 'ご相談の内容']
+      labels: ['種別', '会社名・団体名', 'お名前', 'メールアドレス', '電話番号', 'ご相談の内容', 'プライバシーポリシーへの同意']
     };
     // ?stone=… (from the marble page) pre-fills the message; the placeholder follows the selected subject
     try {
@@ -353,8 +355,10 @@
       if (!email) errors.email = T.email;
       else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = T.emailFmt;
       if (!val('body')) errors.body = T.body;
+      var agree = form.elements.privacy;
+      if (agree && !agree.checked) errors.privacy = T.privacy;
 
-      ['name', 'email', 'body'].forEach(function (k) {
+      ['name', 'email', 'body', 'privacy'].forEach(function (k) {
         var p = document.getElementById(k + '-error');
         if (p) { p.textContent = errors[k] || ''; p.style.display = errors[k] ? 'block' : 'none'; }
       });
@@ -379,6 +383,7 @@
       payload[T.labels[3]] = email;
       payload[T.labels[4]] = val('tel');
       payload[T.labels[5]] = val('body');
+      if (agree) payload[T.labels[6]] = agree.value;
       payload._subject = T.subject + kindLabel;
       payload._replyto = email;
       payload._template = 'table';
