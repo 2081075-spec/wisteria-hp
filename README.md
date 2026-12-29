@@ -6,13 +6,13 @@
 ## ファイル
 
     index.html                トップ
-    business/index.html       事業内容（6領域・8事業）
+    business/index.html       事業内容（SORAMIRU・食品添加物・ZBOC・大理石・金属回収）
     business/metal/index.html 金属回収
     business/ingredients/index.html 食品添加物・食品原料・飼料用添加物（FAQ付き）
     business/ingredients/products/index.html 取扱品目一覧（28品目：用途・法規上の区分）
     business/marble/index.html 　大理石・天然石（トルコ・イズミルの製造元、限定石9種・スラブ43種・FAQ付き）
-    business/kharis/index.html KHARIS
-    business/wagyu/index.html Wisteria WAGYU
+    business/kharis/index.html 事業内容への転送だけ（2026-12-29 に掲載終了）
+    business/wagyu/index.html 事業内容への転送だけ（2026-12-29 に掲載終了）
     company/index.html        会社概要
     contact/index.html        お問い合わせ
     en/…                      英語版（同じ構成。en/index.html, en/business/…, en/company/, en/contact/）
@@ -33,8 +33,7 @@
 
 ## 更新時のメモ
 
-- CSS / JS を変更したら、全HTMLの `styles.css?v=` と `main.js?v=` の日付を上げる（キャッシュ対策）。現在 styles.css・main.js とも `v=20261028a`。
-- KHARIS のポスター画像は `assets/kharis-*.webp`（本命）＋ `kharis-*.jpg`（フォールバック）を `<picture>` で出し分け。元の PNG（1枚3MB前後）は削除済み。
+- CSS / JS を変更したら、全HTMLの `styles.css?v=` と `main.js?v=` の日付を上げる（キャッシュ対策）。現在 styles.css・main.js とも `v=20261229b`。
 - 食品添加物ページの OGP 画像は `assets/og-ingredients.png`、大理石ページは `assets/og-marble.jpg`（いずれも1200×630）。他ページは `assets/og-image.png`。
 - 大理石ページの画像は `assets/marble/`（exclusive＝限定石9種、slabs＝スラブ43種、scene＝製造元のイメージ画像、thumbs＝トップ用正方形サムネ）。各 WebP＋JPEG を `<picture>` で出し分け。元データは `AIno/HP　大理石/`（製造元のカタログPDF3冊と画像43枚）。製造元の社名は公開サイトには書かない方針（お問い合わせ後に案内）。
 - お問い合わせフォームは `contact/?kind=marble` のように `kind` クエリで種別を事前選択できる（main.js）。

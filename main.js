@@ -1,7 +1,7 @@
 (function () {
   var doc = document.documentElement;
   doc.classList.remove('no-js');
-  var reduced = true; // 2026-12-23 動きの演出は使わない
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var EASE = 'cubic-bezier(.16,1,.3,1)';
 
   // ---- mobile drawer ----
