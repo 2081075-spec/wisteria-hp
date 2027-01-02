@@ -65,7 +65,7 @@ css += '/* fonts:end */\n'
 p = os.path.join(ROOT, 'styles.css')
 s = io.open(p, encoding='utf-8', newline='').read()
 if '/* fonts:start' in s:
-    s = re.sub(r'/\* fonts:start.*?/\* fonts:end \*/\n', lambda m: css, s, flags=re.S)
+    s = re.sub(r'/\* fonts:start.*?/\* fonts:end \*/\r?\n', lambda m: css, s, flags=re.S)
 else:
     s = css + s
 io.open(p, 'w', encoding='utf-8', newline='').write(s)
